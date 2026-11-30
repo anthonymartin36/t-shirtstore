@@ -3,7 +3,7 @@ class Api::V1::CartsController < ApplicationController
   
   # GET api/v1/carts
   def index
-    @carts = Cart.includes(product: :image).where(user_id: current_user.id)
+    @carts = Cart.includes(product: :image).where(user_id: acting_user.id)
     render json: @carts, include: { product: { include: :image } }
   end
 
@@ -15,7 +15,7 @@ class Api::V1::CartsController < ApplicationController
   # POST api/v1/carts
   def create
     @cart = Cart.new(cart_params)
-    @cart.user_id = current_user.id
+    @cart.user_id = acting_user.id
 
     if @cart.save
       render json: @cart, status: :created
@@ -42,6 +42,16 @@ class Api::V1::CartsController < ApplicationController
   # GET /api/v1/carts/:id/quantity
   def quantity
     render json: { quantity: @cart.quantity }, status: :ok
+  end
+
+  # GET /api/v1/carts/product/:product_id
+  def find_quantity
+    find_cart = Cart.find_by(product_id: params[:product_id], user_id: acting_user.id)
+    if find_cart
+      render json: { cartid: find_cart.id, quantity: find_cart.quantity }
+    else
+      render json: { cartid: 0, quantity: 0 }
+    end
   end
 
   # PATCH /api/v1/carts/:id/update_quantity

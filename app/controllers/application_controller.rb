@@ -37,4 +37,8 @@ class ApplicationController < ActionController::Base
   rescue StandardError
     nil
   end
+
+  def acting_user
+    current_customer&.user || current_user
+  end
 end

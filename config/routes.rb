@@ -22,14 +22,28 @@ Rails.application.routes.draw do
       }
 
       resources :products
-      resources :orders
-      resources :customers
+      resources :orders do
+        collection do
+          get :latest
+        end
+      end
+      resources :customers do
+        collection do
+          get :me
+          get :payments
+          get :shipments
+          get :orders
+        end
+      end
       resources :categories
       resources :newsletter_subscriptions, only: [:create]
       resources :carts do
         member do
           get  :quantity
           patch :update_quantity
+        end
+        collection do
+          get 'product/:product_id', action: :find_quantity
         end
       end
       resources :wishlists do

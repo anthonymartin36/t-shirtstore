@@ -1,6 +1,7 @@
 import React from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { addFromWishlistToCartApi } from '../../apis/wishlist'
+import { useNavigate } from 'react-router-dom';
 
 interface AddAllToCartProps {
     id: number[];
@@ -8,6 +9,7 @@ interface AddAllToCartProps {
 
 const AddAllToCart: React.FC<AddAllToCartProps> = ({ id }) => {
 
+	const navigate = useNavigate()
 	const queryClient = useQueryClient()
 	const { mutate: updateFromWishlistToCart } = useMutation<
 	void, Error, number >({
@@ -24,6 +26,7 @@ const AddAllToCart: React.FC<AddAllToCartProps> = ({ id }) => {
 		id.forEach((wishlistId) => {
 			updateFromWishlistToCart(wishlistId)
 		  })
+		navigate("/cart")
 	}
 	return (
 		<div>
