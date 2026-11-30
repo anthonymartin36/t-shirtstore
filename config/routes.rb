@@ -27,7 +27,14 @@ Rails.application.routes.draw do
           get :latest
         end
       end
-      resources :customers
+      resources :customers do
+        collection do
+          get :me
+          get :payments
+          get :shipments
+          get :orders
+        end
+      end
       resources :categories
       resources :newsletter_subscriptions, only: [:create]
       resources :carts do

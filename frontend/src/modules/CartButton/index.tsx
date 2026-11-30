@@ -1,5 +1,6 @@
 import React from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import CartItem from '../Cart/CartItem'
 import { useQuery } from '@tanstack/react-query'
 import { addToCartApi, getCartByProductIdApi } from '../../apis/cart'
@@ -38,10 +39,18 @@ const CartButton: React.FC<CartButtonProps> = ({ productId }) => {
 
 
     if (Cart && CartMember && CartMember.cartid != 0) {
-        //console.log('CartMember : ', CartMember?.cartid, 'quantity : ', CartMember?.quantity)
         return (
-            <div className="w-full">
-            <CartItem id={Cart?.cartid} quantity={Cart?.quantity} />
+            <div className="w-full space-y-2">
+                <div>
+                    <CartItem id={Cart?.cartid} quantity={Cart?.quantity} />
+                </div>
+                <div> 
+                    <Link
+                        to="/cart"
+                        className="flex w-full justify-center rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-md hover:bg-red-500">
+                        Go to Cart
+                    </Link>
+                </div>
             </div>
         )
     }

@@ -3,32 +3,33 @@ import CustomerDetails from './CustomerDetails'
 import PaymentDetails from './PaymentDetails'
 import ShippingDetails from './ShippingDetails'
 import PreviousPurchases from './PreviousPurchases'
-import AccountStatus  from './AccountStatus'
+import AccountStatus from './AccountStatus'
 
 const AccountDetails: React.FC = () => {
   return (
-    <div>
-      <main className="max-w-3xl mx-auto px-4 py-16 sm:px-6 lg:px-8 min-h-screen">
+    <main className="max-w-3xl mx-auto px-4 py-16 sm:px-6 lg:px-8 min-h-screen">
+      <h1 className="text-3xl font-bold mb-8">Account Details</h1>
 
-      <h1 className="text-3xl font-bold mb-6">Account Details</h1>
-        <p className="mb-4">
-          Account Details here
-        </p>
-        <div className="rounded-lg p-6 space-y-4" style={{ backgroundColor: 'var(--bg-color)', border: '1px solid var(--text-color)', opacity: 0.9 }}>
-          
-          <CustomerDetails />
-
-          <PaymentDetails />
-
-          <ShippingDetails />
-
-          <PreviousPurchases />
-          
-          <AccountStatus />
-
+      <div
+        className="rounded-xl p-4 border border-gray-300 shadow-md"
+        style={{ backgroundColor: 'var(--surface-color)' }}
+      >
+        <div className="space-y-3">
+          <div><b>Customer Account Details </b></div>
+          {[CustomerDetails, PaymentDetails, ShippingDetails, PreviousPurchases, AccountStatus].map(
+            (Component, i) => (
+              <div
+                key={i}
+                className="rounded-lg overflow-hidden border border-gray-200 shadow-sm"
+                style={{ backgroundColor: 'var(--bg-color)' }}
+              >
+                <Component />
+              </div>
+            )
+          )}
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   )
 }
 

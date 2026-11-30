@@ -4,7 +4,7 @@ class Api::V1::WishlistsController < ApplicationController
 
   # GET api/v1/wishlists
   def index
-    @wishlists = Wishlist.includes(product: :image).where(user_id: current_user.id)
+    @wishlists = Wishlist.includes(product: :image).where(user_id: acting_user.id)
     render json: @wishlists, include: { product: { include: :image } }
   end
 
@@ -16,7 +16,7 @@ class Api::V1::WishlistsController < ApplicationController
   # POST  api/v1/wishlists
   def create
     @wishlist = Wishlist.new(wishlist_params)
-    @wishlist.user_id = current_user.id
+    @wishlist.user_id = acting_user.id
 
     if @wishlist.save
       render json: @wishlist, status: :created
@@ -54,7 +54,7 @@ class Api::V1::WishlistsController < ApplicationController
   def cart
     @cart = Cart.new(
       product_id: @wishlist.product_id,
-      user_id: current_user.id,
+      user_id: @wishlist.user_id,
       quantity: @wishlist.quantity
     )
     
@@ -92,7 +92,7 @@ class Api::V1::WishlistsController < ApplicationController
   def add_to_cart
     @cart = Cart.new(
       product_id: @wishlist.product_id,
-      user_id: current_user.id,
+      user_id: @wishlist.user_id,
       quantity: @wishlist.quantity
     )
     
@@ -106,12 +106,11 @@ class Api::V1::WishlistsController < ApplicationController
 
   # Get (/api/v1/wishlists/product/:productId) to see if product already exists in the wishlist, returns null or wishlist id
   def find_quantity
-    Rails.logger.info "Params: #{params.inspect}" # Log the params object
-    find_product = Wishlist.find_by(product_id: params[:product_id])
+    find_product = Wishlist.find_by(product_id: params[:product_id], user_id: acting_user.id)
     if find_product
-      render json: { wishlistid: find_product.id, quantity: find_product.quantity } # Return the wishlist ID and quantity
+      render json: { wishlistid: find_product.id, quantity: find_product.quantity }
     else
-      render json: { wishlistid: 0, quantity: 0 } # Return false if the wishlist item does not exist
+      render json: { wishlistid: 0, quantity: 0 }
     end
   end
 

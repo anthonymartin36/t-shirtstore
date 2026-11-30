@@ -12,7 +12,7 @@ interface WishlistItemProps {
 const WishlistItem: React.FC<WishlistItemProps> = ({ id, quantity }) => {
   const [buttonValue, setButtonValue] = useState(quantity)
   const isMounted = useRef(false)
-
+  
   // Access the query client to invalidate or update the cart query
   const queryClient = useQueryClient()
 

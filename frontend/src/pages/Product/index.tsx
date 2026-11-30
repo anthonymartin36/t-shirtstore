@@ -66,7 +66,7 @@ const Product: React.FC = () => {
         <PageLayout>
 			  <Header darkMode={darkMode} setDarkMode={setDarkMode}/>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 px-4 py-6  max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 px-4 py-6 max-w-7xl mx-auto min-h-screen">
           {/* Product Image */}
           <div id={`${id}`} className="flex justify-center items-center">
             {product?.image && (
@@ -95,8 +95,12 @@ const Product: React.FC = () => {
               Our premium black t-shirt is made from 100% organic cotton for ultimate comfort and durability. The fabric is pre-shrunk and features a slightly heavier weight for a premium feel.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 w-full">
-              <WishlistButton productId={product.id} />
-              <CartButton productId={product.id} />
+              <div>
+                <WishlistButton productId={product.id} />
+              </div>
+              <div>
+                <CartButton productId={product.id} />
+              </div>
             </div>
           </div>
           </div>

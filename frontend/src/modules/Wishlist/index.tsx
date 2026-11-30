@@ -5,6 +5,7 @@ import { addFromWishlistToCartApi, getAllWishlistApi } from '../../apis/wishlist
 import { WishlistTypeWithProductextendImage } from './types'
 import WishlistCalculation from './WishlistCalculation'
 import WishlistItem from './WishlistItem'
+import { useNavigate } from 'react-router-dom' 
 
 const Wishlistt: React.FC = () => {
     const {
@@ -95,6 +96,8 @@ const WishlistButton: React.FC<WishlistButtonProps> = ({ id }) => {
 	// using  addFromWishlistToCartApi
 	// and mutating the list above 
   	const queryClient = useQueryClient()
+	const navigate = useNavigate()
+
 	const { mutate: updateFromWishlistToCart } = useMutation<
 	any, Error >({
 		mutationKey: ['wishlists', id], 
@@ -102,7 +105,9 @@ const WishlistButton: React.FC<WishlistButtonProps> = ({ id }) => {
 			await addFromWishlistToCartApi(id)
 		},
 		onSuccess: () => {
-		queryClient.invalidateQueries({ queryKey: ['wishlists'] })
+			queryClient.invalidateQueries({ queryKey: ['wishlists'] })
+			queryClient.invalidateQueries({ queryKey: ['carts'] })
+			navigate("/cart")
 		},
 	})
 

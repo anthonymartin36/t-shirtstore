@@ -1,5 +1,6 @@
 import React from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import WishlistItem from '../Wishlist/WishlistItem'
 import { useQuery } from '@tanstack/react-query'
 import { addToWishlistApi, getWishlistByProductIdApi } from '../../apis/wishlist'
@@ -39,10 +40,18 @@ const WishlistButton: React.FC<WishlistButtonProps> = ( {productId} ) => {
 
 
     if (wishlist && wishlistMember && wishlistMember.wishlistid != 0) {
-        //console.log('wishlistMember : ', wishlistMember?.wishlistid, 'quantity : ', wishlistMember?.quantity)
         return (
-            <div className="w-full">
-            <WishlistItem id={wishlist?.wishlistid} quantity={wishlist?.quantity} />
+            <div className="w-full space-y-2">
+                <div>
+                    <WishlistItem id={wishlist?.wishlistid} quantity={wishlist?.quantity} />
+                </div>
+                <div>
+                    <Link
+                        to="/wishlist"
+                        className="flex w-full justify-center rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-md hover:bg-red-500">
+                        Go to Wishlist
+                    </Link>
+                </div>
             </div>
         )
     }
