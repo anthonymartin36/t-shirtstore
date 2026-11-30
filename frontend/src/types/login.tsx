@@ -1,7 +1,7 @@
 export type LoginCustomerType = {
-    id: number
+    customer: { id: number; email: string }
 }
 
 export type RegisterCustomerType = {
-    id: number
+    customer: { id: number; email: string }
 }

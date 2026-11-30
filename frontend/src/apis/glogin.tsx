@@ -1,4 +1,4 @@
-import api, { storeToken, clearToken } from './request'
+import api, { storeToken, clearToken, storeCustomerId, clearCustomerId } from './request'
 import { LoginCustomerType, RegisterCustomerType } from '../types/login'
 const rootUrl = import.meta.env.VITE_NODE_API_URL + '/api/v1'
 
@@ -10,6 +10,7 @@ export async function gloginCustomerApi(idToken: string): Promise<LoginCustomerT
       .send({ id_token: idToken })
     const token = response.headers['authorization']?.replace('Bearer ', '')
     if (token) storeToken(token)
+    if (response.body.customer?.id) storeCustomerId(response.body.customer.id)
     return response.body
   } catch (error) {
     console.error('Error logging in a Customer', error); throw error
@@ -24,6 +25,7 @@ export async function gregisterCustomerApi(name: string, email: string, password
       .send({ customer: { name, email, password, password_confirmation } })
     const token = response.headers['authorization']?.replace('Bearer ', '')
     if (token) storeToken(token)
+    if (response.body.customer?.id) storeCustomerId(response.body.customer.id)
     return response.body
   } catch (error) {
     console.error('Error registering a Customer', error); throw error
@@ -35,6 +37,7 @@ export async function glogoutCustomerApi(): Promise<void> {
   try {
     await api.delete(`${rootUrl}/glogout`)
     clearToken()
+    clearCustomerId()
   } catch (error) {
     console.error('Error logging out a Customer', error); throw error
   }

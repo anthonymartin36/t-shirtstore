@@ -1,14 +1,17 @@
 
 import { Outlet } from 'react-router-dom'
 import { DarkModeProvider } from '../context/DarkModeProvider'
+import { AuthProvider } from '../context/AuthProvider'
 
 function App() {
   return (
     <>
       <main>
-        <DarkModeProvider>
-        <Outlet />
-        </DarkModeProvider>
+        <AuthProvider>
+          <DarkModeProvider>
+            <Outlet />
+          </DarkModeProvider>
+        </AuthProvider>
       </main>
     </>
   )

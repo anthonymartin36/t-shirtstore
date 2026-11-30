@@ -21,4 +21,11 @@ export const storeToken = (token: string) => localStorage.setItem('auth_token', 
 export const clearToken = () => localStorage.removeItem('auth_token')
 export const getStoredToken = getToken
 
+export const storeCustomerId = (id: number) => localStorage.setItem('customer_id', String(id))
+export const clearCustomerId = () => localStorage.removeItem('customer_id')
+export const getStoredCustomerId = (): number | null => {
+  const stored = localStorage.getItem('customer_id')
+  return stored ? parseInt(stored, 10) : null
+}
+
 export default api

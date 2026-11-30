@@ -25,6 +25,7 @@ const ContinueWithGoogle: React.FC = () => {
     try {
       pendingLogin.current = true
       await loginWithPopup()
+      navigate('/')
     } catch (error) {
       pendingLogin.current = false
       console.error("Popup failed:", error)
