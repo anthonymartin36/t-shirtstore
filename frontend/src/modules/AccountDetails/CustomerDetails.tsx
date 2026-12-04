@@ -1,13 +1,16 @@
 import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getCustomerProfileApi } from '../../apis/customers'
+import { useAuth } from '../../context/AuthProvider'
 
 const CustomerDetails: React.FC = () => {
     const [open, setOpen] = useState(false)
+    const { customerId } = useAuth()
 
     const { data: customer, isLoading, isError } = useQuery({
-        queryKey: ['customerProfile'],
-        queryFn: getCustomerProfileApi,
+        queryKey: ['customerProfile', customerId],
+        queryFn: () => getCustomerProfileApi(customerId!),
+        enabled: !!customerId,
     })
 
     return (

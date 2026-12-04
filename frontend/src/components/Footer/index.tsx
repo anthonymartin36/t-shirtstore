@@ -102,7 +102,7 @@ const Footer: React.FC = () => {
         </div>
       </div>
       <div className="max-w-7xl mx-auto border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-        <p className="text-gray-400">© 2025 T-Shirt Shop. All rights reserved.</p>
+        <p className="text-gray-400">© 2027 T-Shirt Shop. All rights reserved. <Link to="/termsandconditions" className="hover:text-white">Terms and Conditions Apply.</Link></p>
         <div className="flex space-x-6 mt-4 md:mt-0">
           <a href="#" className="text-gray-400 hover:text-white"><i className="fab fa-facebook-f"></i></a>
           <a href="#" className="text-gray-400 hover:text-white"><i className="fab fa-twitter"></i></a>

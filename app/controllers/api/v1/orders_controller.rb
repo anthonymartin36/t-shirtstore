@@ -8,7 +8,7 @@ class Api::V1::OrdersController < ApplicationController
         return
       end
 
-      customer = cart_items.first.user&.customer
+      customer = current_customer || current_user&.customer
       if customer.nil?
         render json: { error: 'Please log in to place an order' }, status: :unauthorized
         return

@@ -13,7 +13,7 @@ const LogoSection: React.FC<LogoSectionProps> = ({isRegisterPage}) => {
         return (
             <>
 	    <Link to="/" >
-			<img src={LogingBG} className="rounded-2xl" alt="T-Shirt Store" width="200" height="200" />
+			<img src={LogingBG} className="block mx-auto rounded-xl" alt="T-Shirt Store" width="200" height="200" />
         </Link>
         <h2 className="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900"> 
             Register for an account 
@@ -33,7 +33,7 @@ const LogoSection: React.FC<LogoSectionProps> = ({isRegisterPage}) => {
         return (
             <>
             <Link to="/" >
-                <img src={LogingBG} className="rounded-2xl"  alt="T-Shirt Store" width="200" height="200" />
+                <img src={LogingBG} className="block mx-auto rounded-2xl" alt="T-Shirt Store" width="200" height="200" />
             </Link>
             <h2 className="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900"> 
                  Sign into your account 

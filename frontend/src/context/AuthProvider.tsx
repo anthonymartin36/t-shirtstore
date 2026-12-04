@@ -1,33 +1,33 @@
 import React, { createContext, useContext, useState } from 'react'
 
-const CUSTOMER_ID_KEY = 'customer_id'
-
 type AuthContextType = {
     customerId: number | null
-    saveCustomerId: (id: number) => void
-    clearCustomerId: () => void
+    refreshAuth: () => void
+    clearAuth: () => void
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
+function decodeCustomerIdFromToken(): number | null {
+    try {
+        const token = localStorage.getItem('auth_token')
+        if (!token) return null
+        const payload = JSON.parse(atob(token.split('.')[1]))
+        return payload.sub ? parseInt(payload.sub, 10) : null
+    } catch {
+        return null
+    }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [customerId, setCustomerId] = useState<number | null>(() => {
-        const stored = localStorage.getItem(CUSTOMER_ID_KEY)
-        return stored ? parseInt(stored, 10) : null
-    })
+    const [customerId, setCustomerId] = useState<number | null>(decodeCustomerIdFromToken)
 
-    const saveCustomerId = (id: number) => {
-        localStorage.setItem(CUSTOMER_ID_KEY, String(id))
-        setCustomerId(id)
-    }
+    const refreshAuth = () => setCustomerId(decodeCustomerIdFromToken())
 
-    const clearCustomerId = () => {
-        localStorage.removeItem(CUSTOMER_ID_KEY)
-        setCustomerId(null)
-    }
+    const clearAuth = () => setCustomerId(null)
 
     return (
-        <AuthContext.Provider value={{ customerId, saveCustomerId, clearCustomerId }}>
+        <AuthContext.Provider value={{ customerId, refreshAuth, clearAuth }}>
             {children}
         </AuthContext.Provider>
     )

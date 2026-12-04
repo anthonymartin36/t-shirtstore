@@ -4,6 +4,8 @@ import { useAuth0 } from '@auth0/auth0-react'
 import React from 'react'
 import { Menu } from '@headlessui/react'
 import { logoutCustomerApi } from '../../apis/login'
+import { glogoutCustomerApi } from '../../apis/glogin'
+import { useAuth } from '../../context/AuthProvider'
 
 type User = {
   nickname?: string
@@ -34,6 +36,7 @@ export default function Authenticate() {
 
   const { logout, user: userLogged, isAuthenticated: isAuth0 } = useAuth0()
   const navigate = useNavigate()
+  const { clearAuth } = useAuth()
 
   React.useEffect(() => {
     if (userLogged) setUser(userLogged)
@@ -41,11 +44,18 @@ export default function Authenticate() {
 
   const handleSignOut = async () => {
     if (isAuth0) {
-      logout()
+      try {
+        await glogoutCustomerApi()
+      } finally {
+        clearAuth()
+        logout()
+        navigate('/')
+      }
     } else {
       try {
         await logoutCustomerApi()
       } finally {
+        clearAuth()
         navigate('/')
       }
     }
