@@ -7,6 +7,7 @@ class GuestMerger
 
     customer_user = customer.user
     return if guest == customer_user
+    return if guest.customer.present?
 
     ActiveRecord::Base.transaction do
       # Merge cart items

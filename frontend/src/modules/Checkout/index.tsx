@@ -6,7 +6,7 @@ import CheckoutCart from '../../modules/Checkout/CheckoutCart'
 import PaymentDetails from '../../modules/Checkout/PaymentDetails'
 import CheckoutButtons from '../../modules/Checkout/CheckOutButtons'
 import { PaymentData, ShippingData } from '../../pages/ProductCategory/types'
-import {createOrderApi} from '../../apis/orders'
+import { createOrderApi } from '../../apis/orders'
 import { getAllCartApi } from '../../apis/cart'
 
 const CheckoutDetails: React.FC = () => {

@@ -2,11 +2,13 @@ import { useEffect, useRef } from 'react'
 import { useAuth0 } from '@auth0/auth0-react'
 import { useNavigate } from 'react-router-dom'
 import { gloginCustomerApi } from '../../apis/glogin'
+import { useAuth } from '../../context/AuthProvider'
 
 const ContinueWithGoogle: React.FC = () => {
 
   const { loginWithPopup, getIdTokenClaims, isAuthenticated } = useAuth0()
   const navigate = useNavigate()
+  const { refreshAuth } = useAuth()
   const pendingLogin = useRef(false)
 
   useEffect(() => {
@@ -17,7 +19,10 @@ const ContinueWithGoogle: React.FC = () => {
         if (!claims?.__raw) throw new Error('No ID token received')
         return gloginCustomerApi(claims.__raw)
       })
-      .then(() => navigate('/'))
+      .then(() => {
+        refreshAuth()
+        navigate('/')
+      })
       .catch(err => console.error("Google login failed:", err))
   }, [isAuthenticated])
 

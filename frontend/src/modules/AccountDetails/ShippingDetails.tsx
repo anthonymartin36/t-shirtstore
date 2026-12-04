@@ -1,13 +1,16 @@
 import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getCustomerShipmentsApi } from '../../apis/customers'
+import { useAuth } from '../../context/AuthProvider'
 
 const ShippingDetails: React.FC = () => {
     const [open, setOpen] = useState(false)
+    const { customerId } = useAuth()
 
     const { data: shipments, isLoading, isError } = useQuery({
-        queryKey: ['customerShipments'],
-        queryFn: getCustomerShipmentsApi,
+        queryKey: ['customerShipments', customerId],
+        queryFn: () => getCustomerShipmentsApi(customerId!),
+        enabled: !!customerId,
     })
 
     return (

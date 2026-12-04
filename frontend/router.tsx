@@ -22,6 +22,8 @@ import ProductCategory from './src/pages/ProductCategory'
 import NotFound from './src/pages/NotFound'
 import Account from './src/pages/Account'
 import PurchaseComplete from './src/pages/PurchaseComplete'
+import ProtectedRoute from './src/components/ProtectedRoute'
+import TermsandConditions from './src/pages/TermsandConditions'
 
 const router = createBrowserRouter(
       createRoutesFromElements(
@@ -41,8 +43,13 @@ const router = createBrowserRouter(
             <Route path="product/:id?" element={<Product />} />
             <Route path="cart" element={<Cart />} />
             <Route path="wishlist" element={<Wishlist />} />
-            <Route path="checkout" element={<Checkout />} />
-            <Route path="account" element={<Account />} />
+            <Route path="termsandconditions" element={<TermsandConditions />} />
+            <Route element={<ProtectedRoute message="You need to be logged in to complete your purchase." />}>
+              <Route path="checkout" element={<Checkout />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path="account" element={<Account />} />
+            </Route>
             <Route path="purchase-complete" element={<PurchaseComplete />} />
             <Route path="*" element={<NotFound />} />
         </Route>

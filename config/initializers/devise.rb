@@ -311,7 +311,6 @@ Devise.setup do |config|
     jwt.secret = ENV['RAILS_SECRET_KEY']
     jwt.dispatch_requests = [
       ['POST', %r{^/api/v1/login$}],
-      ['POST', %r{^/api/v1/register$}],
       ['POST', %r{^/api/v1/glogin$}]
     ]
     jwt.revocation_requests = [

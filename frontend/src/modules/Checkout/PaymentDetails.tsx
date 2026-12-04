@@ -11,9 +11,21 @@ const inputValid = `${inputBase} border-gray-300 focus:ring-blue-500`
 const inputError = `${inputBase} border-red-500 focus:ring-red-500`
 const selectBase = "border border-gray-300 rounded-md p-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface-color)]"
 
-const currentYear = new Date().getFullYear()
+const now = new Date()
+const currentMonth = now.getMonth() + 1
+const currentYear = now.getFullYear()
+const currentYearShort = currentYear % 100
+
 const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'))
 const years = Array.from({ length: 12 }, (_, i) => currentYear + i)
+
+function validMonths(selectedYearShort: string) {
+    if (!selectedYearShort) return months
+    const yr = parseInt(selectedYearShort, 10)
+    if (yr > currentYearShort) return months
+    if (yr === currentYearShort) return months.filter(m => parseInt(m, 10) > currentMonth)
+    return []
+}
 
 const PaymentDetails: React.FC<Props> = ({ data, onChange }) => {
     const [errors, setErrors] = useState<Partial<Record<keyof PaymentData, string>>>({})
@@ -42,8 +54,12 @@ const PaymentDetails: React.FC<Props> = ({ data, onChange }) => {
     const handleExpiryMonth = (e: React.ChangeEvent<HTMLSelectElement>) =>
         onChange({ ...data, expiryDate: `${e.target.value}/${expiryYear}` })
 
-    const handleExpiryYear = (e: React.ChangeEvent<HTMLSelectElement>) =>
-        onChange({ ...data, expiryDate: `${expiryMonth}/${e.target.value}` })
+    const handleExpiryYear = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const newYear = e.target.value
+        const yr = parseInt(newYear || '0', 10)
+        const monthStillValid = yr > currentYearShort || parseInt(expiryMonth, 10) > currentMonth
+        onChange({ ...data, expiryDate: `${monthStillValid ? expiryMonth : ''}/${newYear}` })
+    }
 
     const handleCvv = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value.replace(/\D/g, '').slice(0, 3)
@@ -80,7 +96,7 @@ const PaymentDetails: React.FC<Props> = ({ data, onChange }) => {
                     <div className="flex gap-2">
                         <select className={selectBase} value={expiryMonth} onChange={handleExpiryMonth} required>
                             <option value="">MM</option>
-                            {months.map(m => <option key={m} value={m}>{m}</option>)}
+                            {validMonths(expiryYear).map(m => <option key={m} value={m}>{m}</option>)}
                         </select>
                         <select className={selectBase} value={expiryYear} onChange={handleExpiryYear} required>
                             <option value="">YY</option>

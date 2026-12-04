@@ -1,6 +1,6 @@
 class Api::V1::CustomersController < ApplicationController
   def me
-    customer = current_user&.customer
+    customer = current_customer || current_user&.customer
     return render json: { error: 'Not authenticated' }, status: :unauthorized if customer.nil?
 
     render json: {
@@ -15,7 +15,7 @@ class Api::V1::CustomersController < ApplicationController
   end
 
   def payments
-    customer = current_user&.customer
+    customer = current_customer || current_user&.customer
     return render json: { error: 'Not authenticated' }, status: :unauthorized if customer.nil?
 
     payments = Payment.where(customer_id: customer.id).order(created_at: :desc).limit(1)
@@ -33,7 +33,7 @@ class Api::V1::CustomersController < ApplicationController
   end
 
   def shipments
-    customer = current_user&.customer
+    customer = current_customer || current_user&.customer
     return render json: { error: 'Not authenticated' }, status: :unauthorized if customer.nil?
 
     shipments = Shipment.where(customer_id: customer.id).order(created_at: :desc).limit(1)
@@ -52,7 +52,7 @@ class Api::V1::CustomersController < ApplicationController
   end
 
   def orders
-    customer = current_user&.customer
+    customer = current_customer || current_user&.customer
     return render json: { error: 'Not authenticated' }, status: :unauthorized if customer.nil?
 
     orders = Order.includes(order_items: { product: :image })

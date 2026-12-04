@@ -3,10 +3,12 @@ import Input from '../../components/Input'
 import Button from '../../components/Button'
 import { useNavigate } from 'react-router-dom'
 import { loginCustomerApi } from '../../apis/login'
+import { useAuth } from '../../context/AuthProvider'
 import type { FormErrors } from './type'
 
 const LoginForms: React.FC = () => {
     const navigate = useNavigate()
+    const { refreshAuth } = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [errors, setErrors] = useState<FormErrors>({ name: '', email: '', password: '', password_confirmation: '', server: '' })
@@ -30,6 +32,7 @@ const LoginForms: React.FC = () => {
         setIsSubmitting(true)
         try {
             await loginCustomerApi(email, password)
+            refreshAuth()
             navigate('/')
         } catch {
             setFieldError('server', 'Invalid email or password.')

@@ -8,7 +8,7 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
-      devise_for :customers, path: '', path_names: {
+      devise_for :customers, path: '', as: :customer, path_names: {
         sign_in:       'login',
         sign_out:      'logout',
         registration:  'register',

@@ -43,7 +43,12 @@ class Api::V1::Customers::GoogleController < ApplicationController
 
   def complete_sign_in(customer, status)
     GuestMerger.call(guest_token: cookies[:guest_token], customer: customer)
-    cookies.delete(:guest_token)
+    cookies[:guest_token] = {
+      value:   customer.user.guest_token,
+      expires: 1.year.from_now,
+      httponly: true,
+      secure:  Rails.env.production?
+    }
     customer.touch(:updated_at)
 
     token, payload = Warden::JWTAuth::UserEncoder.new.call(customer, :customer, nil)
@@ -51,6 +56,6 @@ class Api::V1::Customers::GoogleController < ApplicationController
     customer.on_jwt_dispatch(token, payload)
     response.headers['Authorization'] = "Bearer #{token}"
 
-    render json: { customer: customer.slice(:id, :email) }, status: status
+    render json: { customer: customer.slice(:id, :email), token: token }, status: status
   end
 end
