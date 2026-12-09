@@ -7,7 +7,110 @@
   This is an online T-Shirt store built with a Rails API backend / PostgreSQL and a JavaScript React frontend. The goal of this applicaiton is to stretch my Rails API skills and as a stretch my authentication skills. Also there are some stretch challenges using React on the front end with regards UI. Finally for this project I am using Tailwind CSS to increase my frontend design skills. So I hope you enjoy my application. 
 
 ## Frontend
+
 see - https://github.com/anthonymartin36/t-shirtstore/frontend/
+
+The frontend is a single-page application built with **React**, **TypeScript**, and **Tailwind CSS**, bundled with Vite. It communicates exclusively with the Rails API over JSON.
+
+### Authentication — OAuth, Cookies and Sessions
+
+Two authentication paths are supported:
+
+- **Email / password** — the customer registers and logs in through Devise. On a successful login the Rails API returns a signed JWT in both the response body and the `Authorization` header. The token is stored in `localStorage` under the key `auth_token` and attached to every subsequent API request via a shared `superagent` wrapper (`src/apis/request.ts`).
+- **Google OAuth (via Auth0)** — the Auth0 React SDK handles the browser-side OAuth flow. Once Auth0 returns a Google `id_token`, the frontend posts it to `/api/v1/glogin`. The Rails backend verifies the token against Auth0's JWKS endpoint, finds or creates the customer, and returns its own JWT in the same format as the email login path.
+
+On the server side, Rails sets an `HttpOnly` cookie (`guest_token`) that tracks anonymous visitors before they log in. When a customer authenticates, the Rails backend merges any guest cart and wishlist data into their account and rewrites the cookie to point to their permanent user record. This means items added to the cart or wishlist before logging in are preserved after authentication.
+
+Logout revokes the JWT server-side by deleting the matching row from the `allowlisted_jwts` table, removes `auth_token` from `localStorage`, and clears the Auth0 session.
+
+### Context and Hooks
+
+Global state is managed through two React Contexts, each exposed as a custom hook:
+
+| Hook | Provider | Purpose |
+| --- | --- | --- |
+| `useAuth` | `AuthProvider` | Reads the JWT from `localStorage`, decodes the `customer_id` from the payload, and exposes `refreshAuth()` (called after login) and `clearAuth()` (called on logout) |
+| `useDarkMode` | `DarkModeProvider` | Tracks the dark/light mode toggle and provides `toggleDarkMode()` |
+
+Both hooks are re-exported from `src/hooks/auth.tsx` so they can be imported from a single location.
+
+### Page Routing
+
+Routing is handled by **React Router v6** (`createBrowserRouter`) defined in `frontend/router.tsx`. Pages are grouped into public and protected routes:
+
+- **Public routes** — Home, Login, Register, Product, ProductCategory, Cart, Wishlist, ForgotPassword, ResetPassword, ConfirmEmail, CustomerService, TrackOrder, ReturnsExchanges, ShippingInfo, TermsAndConditions
+- **Protected routes** — Account and Checkout are wrapped in a `ProtectedRoute` component that reads `customerId` from `AuthProvider`. If the customer is not authenticated, the Account page redirects silently to `/login`, while the Checkout page displays an informative message with Login and Register links before the customer can proceed.
+
+### Folder Structure
+
+The `src` directory is split into three layers to keep concerns separate as the site grew:
+
+**`pages/`** — One folder per route. Each page is a thin container that imports and arranges modules. Pages do not contain their own business logic or UI detail.
+
+**`modules/`** — Feature-level building blocks, each scoped to a single page concern. Modules own their own state, API calls, and layout. Examples:
+
+| Module | Contents |
+| --- | --- |
+| `Login` | `LoginForms`, `RegisterForm`, `ContinueWithGoogle`, `ForgotPasswordForm`, `LogoSection` |
+| `Checkout` | `PaymentDetails`, `ShippingDetails`, `CheckoutCart`, `CheckOutButtons` |
+| `AccountDetails` | `CustomerDetails`, `PaymentDetails`, `ShippingDetails`, `PreviousPurchases`, `AccountStatus` |
+| `Cart` | `CartItem`, `CartCalculation` |
+| `Wishlist` | `WishlistItem`, `WishlistCalculation`, `AddAllToCart` |
+| `Hero` | `ImageContainer`, `TextContainer`, `Gradient` |
+
+**`components/`** — Fully reusable, page-agnostic UI pieces shared across the application:
+
+| Component | Purpose |
+| --- | --- |
+| `Header` | Desktop and mobile navigation with responsive menu |
+| `Footer` | Site-wide footer |
+| `Authenticate` | User avatar dropdown — shows login link or sign-out menu depending on auth state |
+| `ProtectedRoute` | Route guard — redirects or shows a message if the customer is not authenticated |
+| `Button` | Shared button with consistent styling |
+| `Input` | Shared form input with label and error state |
+| `Modal` | Generic overlay modal |
+| `Toggle` | Dark mode toggle switch |
+| `Cart` / `Wishlist` | Icon badges shown in the header with live item counts |
+
+## Backend
+
+The backend is a **Rails 8.0.2** API application using **SQLite3** as the database, served by **Puma** and deployed via **Kamal**.
+
+### Core Framework
+
+**Rails 8** was chosen in API mode to serve JSON responses to the React frontend. Rails 8 ships with three Solid adapters — `solid_cache`, `solid_queue`, and `solid_cable` — which replace Redis for caching, background jobs, and Action Cable using the existing SQLite3 database. **Bootsnap** reduces boot time by caching Ruby and gem load paths. **Thruster** sits in front of Puma to handle HTTP asset caching and compression.
+
+### Database — SQLite3
+
+The application uses SQLite3 across all environments (development, test, and production). Rails 8's Solid adapters mean the production setup uses four separate SQLite3 databases: one for the main application, and one each for cache, queue, and cable.
+
+### Cross-Origin Resource Sharing — rack-cors
+
+The `rack-cors` gem configures which frontend origins are allowed to make requests to the API. In development this is `http://localhost:5173` (the Vite dev server). The allowed origins, exposed headers (`Authorization`, `Uid`), and permitted methods are all defined in `config/initializers/cors.rb`. Credentials are enabled so cookies (`guest_token`, `t-shirtstore_session`) are included with cross-origin requests.
+
+### Environment Variables — envied and dotenv-rails
+
+`dotenv-rails` loads `.env` files in development and test so that credentials are never hardcoded in source. `envied` complements this by declaring which environment variables are required at boot time — if a variable is missing the application refuses to start rather than failing silently at runtime. In production, variables are injected by Kamal via `.kamal/secrets`.
+
+### Authentication — Devise
+
+`devise` (~> 4.9) provides the full authentication foundation: secure password hashing via `bcrypt`, email confirmation, password reset by token, and the Warden strategy chain. The `Customer` model uses the `:database_authenticatable`, `:confirmable`, and `:recoverable` modules. Because the frontend is a separate SPA, the standard Devise session-cookie flow was replaced with JWT-based authentication. A custom `SessionsController` bypasses the Warden strategy chain entirely and authenticates the customer directly, issuing a JWT on success.
+
+### JWT — devise-jwt and jwt
+
+`devise-jwt` (~> 0.9.0) integrates Warden with JWT auth. It uses the **allowlist revocation strategy**: on every login a row is inserted into the `allowlisted_jwts` table containing the token's `jti` (unique identifier) and expiry. On every authenticated request the `jti` is validated against the table. On logout the row is deleted, permanently revoking the token server-side. The bare `jwt` gem handles low-level encoding and decoding. The signing secret is read from `ENV['RAILS_SECRET_KEY']`.
+
+### Google OAuth — googleauth
+
+The `googleauth` gem verifies Google `id_token` values sent from the frontend after the Auth0/Google OAuth flow completes in the browser. The backend verifies the token signature against Auth0's public JWKS endpoint, extracts the Google user's `sub` and `email` claims, and finds or creates the matching `Customer` record. This keeps the backend in control of customer identity without storing any OAuth access tokens.
+
+### Developer Tooling
+
+| Gem | Purpose |
+| --- | --- |
+| `letter_opener_web` | Intercepts outgoing emails in development and displays them in the browser at `/letter_opener` instead of sending them |
+| `brakeman` | Static analysis scanner that checks for common Rails security vulnerabilities |
+| `rubocop-rails-omakase` | Rails-flavoured RuboCop style enforcement |
 
 ## User Stories 
 A Customer can:
