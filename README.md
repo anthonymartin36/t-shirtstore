@@ -1,4 +1,4 @@
-# T-ShirtStore Rails backend API
+# T-ShirtStore React tailwind frontend/Rails backend API
 ### Online T-Shirt Store
 
 ## Description
