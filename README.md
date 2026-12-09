@@ -50,7 +50,7 @@ A Customer can:
 
 Tables: Customer, User, Product, Category, Image, Cart, Wishlist, Order, Order Item, Payment, Shipment, Allowlisted JWT, Password Reset Request, JWT Denylist, Newsletter Subscription
 
-![ERD Image](https://github.com/user-attachments/assets/8d447bd2-0cf5-41b0-88b9-9b6a716aaf12)
+![ERD Image](http://raw.githubusercontent.com/anthonymartin36/t-shirtstore/refs/heads/main/frontend/public/t-shirtstoreERD.PNG)
 
 <details>
 <summary>DBML Source (paste into dbdiagram.io to regenerate)</summary>
