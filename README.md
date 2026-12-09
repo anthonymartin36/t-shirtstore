@@ -6,6 +6,9 @@
   Given our current econimic situation, its time to get entrepreneurial, so time to sell some items online and build an online store. 
   This is an online T-Shirt store built with a Rails API backend / PostgreSQL and a JavaScript React frontend. The goal of this applicaiton is to stretch my Rails API skills and as a stretch my authentication skills. Also there are some stretch challenges using React on the front end with regards UI. Finally for this project I am using Tailwind CSS to increase my frontend design skills. So I hope you enjoy my application. 
 
+  When starting this application, I took a demo UI from Youtube, then began the process of testing with a rails server by raising simple scaffold(model/controller including routes) commands in rails for product/t-shirts lists and individual t-shirts. Then I started on the Wishlists and Carts, building scaffolds in each, then adding logic to move from one table column to another. Then I completed the checkout phase, capturing all the purchasing, shipping and order details into four separate tables. I had an issue with running Oauth, and email logins separately. I had to set up a cookie so as to store the cart/wishlist items, then integrating them with sessions, to ensure this data would be saved. I attempted to keep consistency with the UI, and leveraged Claude AI for development of code. Finally, there were a lot of surface level issues, displaying the Sign Out an Account Details pages, protecting routes and ensuring a visual consistency around the website. Hope you enjoy.
+  
+
 ## Frontend
 
 see - https://github.com/anthonymartin36/t-shirtstore/frontend/
@@ -108,7 +111,7 @@ The `googleauth` gem verifies Google `id_token` values sent from the frontend af
 
 | Gem | Purpose |
 | --- | --- |
-| `mailcatcher` | Intercepts outgoing emails in development and displays them in the browser at `/letter_opener` instead of sending them |
+| `mailcatcher` | Intercepts outgoing emails in development and displays them in the browser at `/mailcatcher` instead of sending them |
 
 
 ## User Stories 
