@@ -7,7 +7,7 @@
   This is an online T-Shirt store built with a Rails API backend / PostgreSQL and a JavaScript React frontend. The goal of this applicaiton is to stretch my Rails API skills and as a stretch my authentication skills. Also there are some stretch challenges using React on the front end with regards UI. Finally for this project I am using Tailwind CSS to increase my frontend design skills. So I hope you enjoy my application. 
 
 ## Frontend
-see - https://github.com/anthonymartin36/t-shirt-rt-tw
+see - https://github.com/anthonymartin36/t-shirtstore/frontend/
 
 ## User Stories 
 A Customer can:
