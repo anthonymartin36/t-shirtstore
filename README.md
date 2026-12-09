@@ -108,9 +108,8 @@ The `googleauth` gem verifies Google `id_token` values sent from the frontend af
 
 | Gem | Purpose |
 | --- | --- |
-| `letter_opener_web` | Intercepts outgoing emails in development and displays them in the browser at `/letter_opener` instead of sending them |
-| `brakeman` | Static analysis scanner that checks for common Rails security vulnerabilities |
-| `rubocop-rails-omakase` | Rails-flavoured RuboCop style enforcement |
+| `mailcatcher` | Intercepts outgoing emails in development and displays them in the browser at `/letter_opener` instead of sending them |
+
 
 ## User Stories 
 A Customer can:
