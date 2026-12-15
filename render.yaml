@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: t-shirtstore
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_NODE_API_URL
+        sync: false
+      - key: VITE_APP_AUTH0_CLIENT_ID
+        sync: false
+      - key: VITE_APP_AUTH0_DOMAIN
+        sync: false
+      - key: VITE_APP_AUTH0_AUDIENCE
+        sync: false
