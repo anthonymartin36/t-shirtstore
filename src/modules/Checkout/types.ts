@@ -1,4 +1,4 @@
-import { PaymentData, ShippingData, OrderData } from '../../apis/orders'
+import { PaymentData, ShippingData, OrderData } from '../../pages/ProductCategory/types'
 
 export type CheckoutPayload = {
   payment: PaymentData
