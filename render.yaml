@@ -2,7 +2,7 @@ services:
   - type: web
     name: t-shirtstore
     runtime: static
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --legacy-peer-deps && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_NODE_API_URL
