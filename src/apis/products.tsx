@@ -5,6 +5,7 @@ const rootUrl = import.meta.env.VITE_NODE_API_URL + '/api/v1'
 
 // GET all products (/api/v1/products)
 export async function getAllProductsApi(): Promise<[ProductType]> {
+  console.log('rootUrl', rootUrl)
   try {
     const response = await api.get(`${rootUrl}/products`)
     return response.body
