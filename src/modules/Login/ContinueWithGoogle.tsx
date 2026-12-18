@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAuth0 } from '@auth0/auth0-react'
 import { useNavigate } from 'react-router-dom'
 import { gloginCustomerApi } from '../../apis/glogin'
@@ -10,6 +10,7 @@ const ContinueWithGoogle: React.FC = () => {
   const navigate = useNavigate()
   const { refreshAuth } = useAuth()
   const pendingLogin = useRef(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!isAuthenticated || !pendingLogin.current) return
@@ -23,7 +24,14 @@ const ContinueWithGoogle: React.FC = () => {
         refreshAuth()
         navigate('/')
       })
-      .catch(err => console.error("Google login failed:", err))
+      .catch(err => {
+        const status = err?.status ?? err?.response?.status
+        if (status === 404) {
+          setError('No account found for this Google address. Please register first.')
+        } else {
+          setError('Google sign-in failed. Please try again.')
+        }
+      })
   }, [isAuthenticated])
 
   const handleSignIn = async () => {
@@ -55,6 +63,7 @@ const ContinueWithGoogle: React.FC = () => {
 		</div>
         
 
+    {error && <p className="mt-4 text-sm text-center text-red-600">{error}</p>}
     <div className="mt-6 grid grid-cols-1">
       <button
         onClick={() => handleSignIn()}
