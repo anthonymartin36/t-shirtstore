@@ -17,7 +17,7 @@ const RegisterWithGoogle: React.FC = () => {
     getIdTokenClaims()
       .then(claims => {
         if (!claims?.__raw) throw new Error('No ID token received')
-          console.log('Google register successful:', claims.__raw)
+          
         return gregisterCustomerApi(claims.__raw)
       })
       .then(() => {
