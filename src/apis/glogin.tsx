@@ -17,17 +17,18 @@ export async function gloginCustomerApi(idToken: string): Promise<LoginCustomerT
   }
 }
 
-// POST register (/api/v1/gregister)
-export async function gregisterCustomerApi(name: string, email: string, password: string, password_confirmation: string): Promise<RegisterCustomerType> {
+// POST register with Google (/api/v1/gregister)
+export async function gregisterCustomerApi(idToken: string): Promise<RegisterCustomerType> {
   try {
     const response = await api
       .post(`${rootUrl}/gregister`)
-      .send({ customer: { name, email, password, password_confirmation } })
-    const token = response.headers['authorization']?.replace('Bearer ', '')
+      .send({ id_token: idToken })
+    const token = response.body.token
+      || response.headers['authorization']?.replace('Bearer ', '')
     if (token) storeToken(token)
     return response.body
   } catch (error) {
-    console.error('Error registering a Customer', error); throw error
+    console.error('Error registering with Google', error); throw error
   }
 }
 

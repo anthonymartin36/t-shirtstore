@@ -12,9 +12,12 @@ function decodeCustomerIdFromToken(): number | null {
     try {
         const token = localStorage.getItem('auth_token')
         if (!token) return null
-        const payload = JSON.parse(atob(token.split('.')[1]))
-        return payload.sub ? parseInt(payload.sub, 10) : null
-    } catch {
+        const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+        const payload = JSON.parse(atob(base64))
+        const id = payload.sub ? parseInt(payload.sub, 10) : null
+        return id
+    } catch (e) {
+        console.error('[AUTH] decode failed:', e)
         return null
     }
 }

@@ -8,7 +8,6 @@ interface Props {
 
 export default function ProtectedRoute({ message }: Props) {
   const { customerId } = useAuth()
-
   if (customerId === null) {
     if (message) {
       return (

@@ -1,7 +1,7 @@
 import PageLayout from '../../components/PageLayout'
 import LogoSection from '../../modules/Login/LogoSection'
 import RegisterForm from '../../modules/Login/RegisterForm'
-import ContinueWithGoogle from '../../modules/Login/ContinueWithGoogle'
+import RegisterWithGoogle from '../../modules/Login/RegisterWithGoogle'
 import RegisterBG from '../../assets/inside-tshirt-store.jpg'
 
 const Register: React.FC = () => {
@@ -14,7 +14,7 @@ const Register: React.FC = () => {
 				<div className="mx-auto w-full max-w-sm lg:w-96">
 				<LogoSection isRegisterPage={true} />
 				<RegisterForm />
-				<ContinueWithGoogle />
+				<RegisterWithGoogle />
 		  		</div>
 			</div>
 			{/* Right hand column*/}
